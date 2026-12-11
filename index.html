@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f18">
+  <meta name="description" content="PULSE FIT — your private, offline fitness and nutrition tracker.">
+  <title>PULSE FIT — Fitness Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Profile and navigation">
+      <a class="brand" href="#" aria-label="Pulse Fit home"><span>PULSE</span><b>FIT</b></a>
+      <p class="eyebrow sidebar-kicker">YOUR OFFLINE FITNESS STUDIO</p>
+
+      <section class="panel profile-panel" aria-labelledby="profile-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">PROFILE & TARGETS</p><h2 id="profile-title">Your details</h2></div>
+          <span class="privacy-dot" title="Saved only in this browser"></span>
+        </div>
+        <form id="profile-form" class="profile-form">
+          <label>Age <span>years</span><input name="age" type="number" min="13" max="110" required></label>
+          <label>Gender<select name="gender"><option>Male</option><option>Female</option></select></label>
+          <label>Height <span>cm</span><input name="height" type="number" min="100" max="250" step="0.1" required></label>
+          <label>Weight <span>kg</span><input name="weight" type="number" min="25" max="350" step="0.1" required></label>
+          <label class="full-field">Activity level<select name="activity"><option>Sedentary</option><option>Light</option><option>Moderate</option><option>Active</option></select></label>
+          <button class="button button-primary full-field" type="submit">Save & recalculate</button>
+          <p class="form-message full-field" id="profile-message" role="status"></p>
+        </form>
+        <div class="metrics-mini">
+          <div class="bmi-value"><span id="bmi-number">—</span><span id="bmi-category">BMI</span></div>
+          <div class="mini-metrics"><span>BMR <b id="bmr-value">—</b></span><span>TDEE <b id="tdee-value">—</b></span></div>
+        </div>
+        <p class="eyebrow goal-label">DAILY CALORIE TARGET</p>
+        <div class="goal-options" role="group" aria-label="Choose a fitness goal">
+          <button type="button" data-goal="Weight Loss">Lose <small id="loss-target"></small></button>
+          <button type="button" data-goal="Maintain">Maintain <small id="maintain-target"></small></button>
+          <button type="button" data-goal="Weight Gain">Gain <small id="gain-target"></small></button>
+        </div>
+      </section>
+
+      <nav class="navigation" aria-label="Main navigation">
+        <p class="eyebrow">WORKSPACE</p>
+        <button type="button" class="nav-link active" data-page="tracker"><span>◷</span> Daily tracker</button>
+        <button type="button" class="nav-link" data-page="advisor"><span>✳</span> Workout advisor</button>
+        <button type="button" class="nav-link" data-page="analytics"><span>⌁</span> Analytics</button>
+      </nav>
+      <div class="privacy-note"><span class="privacy-icon">◆</span><span><b>Private by design</b><br>All your data stays on this device.</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="page-kicker">PULSE FITNESS / DAILY TRACKER</p><h1 id="page-title">Daily tracker</h1></div>
+        <div class="local-status"><span class="status-pulse"></span> Local storage only</div>
+      </header>
+      <div id="view" aria-live="polite"></div>
+      <footer class="app-footer">PULSE FIT <span>·</span> Your progress, your pace. Your data stays yours.</footer>
+    </main>
+  </div>
+</body>
+</html>
